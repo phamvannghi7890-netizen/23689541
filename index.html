@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusMart - Tiện ích Bán Hàng KTX | 23689541</title>
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================
+       HEADER & NAVIGATION BAR
+       ========================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <!-- Logo Brand -->
+        <div class="brand-section">
+          <div class="brand-logo">
+            <i class="fas fa-store"></i>
+          </div>
+          <div>
+            <div class="brand-title">CAMPUSMART</div>
+            <div class="brand-subtitle">Tiện lợi KTX Sinh viên</div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+          <li>
+            <a href="index.html" class="nav-link active">
+              <i class="fas fa-home"></i> Trang chủ
+            </a>
+          </li>
+          <li>
+            <a href="products.html" class="nav-link">
+              <i class="fas fa-boxes-stacked"></i> Quản lý sản phẩm
+            </a>
+          </li>
+        </ul>
+
+        <!-- Header Actions: Flash Sale, Theme Toggle, Cart -->
+        <div class="header-actions">
+          <div class="flash-timer-badge">
+            <i class="fas fa-bolt"></i>
+            <span>Flash <strong id="flashCountdown">01:01</strong></span>
+          </div>
+
+          <button class="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển đổi giao diện">
+            <i id="themeBtnIcon" class="fas fa-sun"></i>
+            <span id="themeBtnText">Sáng / Tối</span>
+          </button>
+
+          <button class="btn-cart" onclick="toggleCartDrawer(true)" title="Xem giỏ hàng">
+            <i class="fas fa-cart-shopping"></i>
+            <span id="cartBadgeCount" class="cart-count">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================== -->
+  <main class="container">
+    
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+      <div id="heroBanner" class="hero-banner">
+        <div class="hero-overlay">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <i class="fas fa-graduation-cap"></i> KTX Store & Coffee
+            </div>
+            <h1 class="hero-title">Siêu Thị Tiện Ích & Đồ Ăn Đêm KTX</h1>
+            <p class="hero-desc">
+              Cung cấp đầy đủ giáo trình, sổ tay kỹ thuật, nước giải khát mát lạnh và đồ ăn nóng sốt phục vụ các bạn sinh viên mùa thi cử.
+            </p>
+            <div class="hero-actions">
+              <a href="#productSection" class="btn-primary">
+                <i class="fas fa-bag-shopping"></i> Đặt món ngay
+              </a>
+              <a href="products.html" class="btn-secondary">
+                <i class="fas fa-sliders"></i> Quản lý kho hàng
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thống kê KPIs Bán hàng (Dashboard Summary) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon teal">
+          <i class="fas fa-sack-dollar"></i>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">Doanh thu ước tính</span>
+          <span id="kpiRevenue" class="kpi-value">1.450.000 đ</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon amber">
+          <i class="fas fa-receipt"></i>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">Đơn hàng hôm nay</span>
+          <span id="kpiOrders" class="kpi-value">38</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon green">
+          <i class="fas fa-box-archive"></i>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">Mặt hàng đang bán</span>
+          <span id="kpiProducts" class="kpi-value">8</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-icon blue">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="kpi-info">
+          <span class="kpi-label">Sinh viên KTX mua</span>
+          <span id="kpiStudents" class="kpi-value">142</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-section" id="productSection">
+      <!-- Search Box with Student MSSV placeholder -->
+      <div class="search-box">
+        <i class="fas fa-magnifying-glass search-icon"></i>
+        <input 
+          type="text" 
+          id="mainSearchInput" 
+          class="search-input" 
+          placeholder="Tìm món, nước, đồ dùng — 23689541"
+        >
+      </div>
+
+      <!-- Filter Controls: 4 Chips + Sắp xếp + Test UI States -->
+      <div class="filter-row">
+        <!-- 4 Category Chips theo thứ tự yêu cầu: Học tập -> Nước -> Đồ ăn -> Tất cả -->
+        <div class="chip-container">
+          <button class="chip-btn active" data-category="hoc_tap" onclick="setCategory('hoc_tap')">
+            <i class="fas fa-book-open"></i> Học tập
+          </button>
+          <button class="chip-btn" data-category="nuoc" onclick="setCategory('nuoc')">
+            <i class="fas fa-mug-hot"></i> Nước
+          </button>
+          <button class="chip-btn" data-category="do_an" onclick="setCategory('do_an')">
+            <i class="fas fa-utensils"></i> Đồ ăn
+          </button>
+          <button class="chip-btn" data-category="all" onclick="setCategory('all')">
+            <i class="fas fa-cubes"></i> Tất cả
+          </button>
+        </div>
+
+        <!-- Extra Controls: Sort & Test Simulators -->
+        <div class="extra-filters">
+          <select class="select-filter" onchange="handleSort(this.value)">
+            <option value="default">Sắp xếp: Mặc định</option>
+            <option value="price-asc">Giá: Thấp đến Cao</option>
+            <option value="price-desc">Giá: Cao đến Thấp</option>
+            <option value="name">Tên sản phẩm A-Z</option>
+          </select>
+
+          <!-- Nút kiểm thử 3 trạng thái UI (Đang tải, Dữ liệu, Lỗi mạng) -->
+          <button class="select-filter" style="background: var(--surface);" onclick="reloadWithSimulation(false)" title="Giả lập trạng thái tải">
+            <i class="fas fa-rotate"></i> Tải lại
+          </button>
+          <button class="select-filter" style="background: var(--surface); color: var(--error);" onclick="reloadWithSimulation(true)" title="Giả lập màn hình lỗi mạng">
+            <i class="fas fa-triangle-exclamation"></i> Lỗi mạng
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid & UI States -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-fire" style="color: var(--secondary);"></i> Danh Sách Món & Đồ Dùng KTX
+        </h2>
+        <span id="productCountBadge" class="product-count-badge">0 sản phẩm</span>
+      </div>
+
+      <!-- Container cho 3 trạng thái UI (Loading, Error, Empty) -->
+      <div id="uiStateContainer" style="display: none;"></div>
+
+      <!-- Lưới hiển thị danh sách sản phẩm -->
+      <div id="productsGrid" class="product-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================
+       MODAL: ĐẶT MÓN NHANH
+       ========================================================== -->
+  <div id="orderModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fas fa-clipboard-check" style="color: var(--primary);"></i> Xác nhận đặt món</h3>
+        <button class="btn-close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <div class="modal-body" id="orderModalBody">
+        <!-- Nội dung modal được render động bằng JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       DRAWER: GIỎ HÀNG (SLIDE FROM RIGHT)
+       ========================================================== -->
+  <div id="cartDrawerOverlay" class="cart-drawer-overlay" onclick="toggleCartDrawer(false)">
+    <div class="cart-drawer" onclick="event.stopPropagation()">
+      <div class="cart-header">
+        <h3 class="cart-title"><i class="fas fa-bag-shopping"></i> Giỏ hàng của bạn</h3>
+        <button class="btn-close-modal" style="color: #FFF;" onclick="toggleCartDrawer(false)">&times;</button>
+      </div>
+      <div class="cart-body" id="cartItemsList">
+        <!-- Danh sách món trong giỏ hàng -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Tổng tiền:</span>
+          <span id="cartTotalPrice" class="cart-total-price">0 đ</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; justify-content: center; padding: 0.875rem;" onclick="checkoutCart()">
+          <i class="fas fa-check-circle"></i> Tiến hành thanh toán
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       FOOTER & WATERMARK BẢO CHỨNG
+       ========================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4><i class="fas fa-store" style="color: var(--primary);"></i> CAMPUSMART</h4>
+          <p>Hệ thống siêu thị mini & tiện ích sinh viên KTX trường Đại học. Cung cấp sản phẩm chất lượng cao, giá ưu đãi sinh viên.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Danh Mục Hàng Hóa</h4>
+          <li><a href="javascript:void(0)" onclick="setCategory('hoc_tap')">Dụng cụ học tập & Kỹ thuật</a></li>
+          <li><a href="javascript:void(0)" onclick="setCategory('nuoc')">Đồ uống & Trà sữa giải khát</a></li>
+          <li><a href="javascript:void(0)" onclick="setCategory('do_an')">Thức ăn nhanh & Mì tôm KTX</a></li>
+        </div>
+        <div class="footer-col">
+          <h4>Thông Tin Liên Hệ</h4>
+          <p><i class="fas fa-location-dot"></i> Ký túc xá Khu B, Tòa nhà A3</p>
+          <p><i class="fas fa-phone"></i> Hotline: 0987.654.321</p>
+          <p><i class="fas fa-envelope"></i> campusmart@student.edu.vn</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATERMARK BẢO CHỨNG SINH VIÊN (Số cuối 1 -> Chân trang) -->
+    <div class="watermark-banner">
+      <div class="container">
+        <span class="exam-watermark-text">
+          TH1 · 23689541 · PHAM KIEN CUONG · #STAMP
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

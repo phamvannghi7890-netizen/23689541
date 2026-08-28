@@ -1,14 +1,15 @@
-// TH1 | 23689541 | PHAM KIEN CUONG | #STAMP
+// TH1 | 23689541 | PHẠM KIÊN CƯỜNG | #143719
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import HomeScreen from './src/screens/HomeScreen'; // Đổi thành đường dẫn tương đối
+import { ThemeProvider } from './src/contexts/ThemeContext';
+import { HomeScreen } from './src/screens/HomeScreen';
 
-const App = () => {
+export default function App() {
   return (
     <SafeAreaProvider>
-      <HomeScreen />
+      <ThemeProvider>
+        <HomeScreen />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
-};
-
-export default App;
+}

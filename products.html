@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusMart - Quản Lý Danh Sách Sản Phẩm | 23689541</title>
+  
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================
+       HEADER & NAVIGATION BAR
+       ========================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <!-- Logo Brand -->
+        <div class="brand-section">
+          <div class="brand-logo">
+            <i class="fas fa-boxes-packing"></i>
+          </div>
+          <div>
+            <div class="brand-title">CAMPUSMART</div>
+            <div class="brand-subtitle">Hệ Thống Quản Lý Kho KTX</div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+          <li>
+            <a href="index.html" class="nav-link">
+              <i class="fas fa-home"></i> Trang chủ
+            </a>
+          </li>
+          <li>
+            <a href="products.html" class="nav-link active">
+              <i class="fas fa-boxes-stacked"></i> Quản lý sản phẩm
+            </a>
+          </li>
+        </ul>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <div class="flash-timer-badge">
+            <i class="fas fa-bolt"></i>
+            <span>Flash <strong id="flashCountdown">01:01</strong></span>
+          </div>
+
+          <button class="btn-theme-toggle" onclick="toggleTheme()" title="Chuyển đổi giao diện">
+            <i id="themeBtnIcon" class="fas fa-sun"></i>
+            <span id="themeBtnText">Sáng / Tối</span>
+          </button>
+
+          <button class="btn-cart" onclick="toggleCartDrawer(true)" title="Xem giỏ hàng">
+            <i class="fas fa-cart-shopping"></i>
+            <span id="cartBadgeCount" class="cart-count">0</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================================
+       MAIN CONTENT: PRODUCT MANAGEMENT
+       ========================================================== -->
+  <main class="container" style="padding-top: 1.5rem;">
+    
+    <!-- Top Action Bar -->
+    <div class="section-header">
+      <div>
+        <h1 class="section-title" style="font-size: 1.5rem;">
+          <i class="fas fa-list-check" style="color: var(--primary);"></i> Quản Lý Danh Sách Hàng Hóa
+        </h1>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem;">
+          Quản lý xuất nhập tồn, chỉnh sửa giá bán và theo dõi tình trạng hàng hóa KTX.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="openAddProductModal()">
+          <i class="fas fa-plus-circle"></i> Thêm sản phẩm mới
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter & Search Controls for Table -->
+    <section class="controls-section">
+      <div class="search-box">
+        <i class="fas fa-magnifying-glass search-icon"></i>
+        <input 
+          type="text" 
+          id="mainSearchInput" 
+          class="search-input" 
+          placeholder="Tìm kiếm sản phẩm theo tên, mã món — 23689541"
+        >
+      </div>
+
+      <div class="filter-row">
+        <!-- 4 Category Chips -->
+        <div class="chip-container">
+          <button class="chip-btn active" data-category="all" onclick="setCategory('all')">
+            <i class="fas fa-cubes"></i> Tất cả
+          </button>
+          <button class="chip-btn" data-category="hoc_tap" onclick="setCategory('hoc_tap')">
+            <i class="fas fa-book-open"></i> Học tập
+          </button>
+          <button class="chip-btn" data-category="nuoc" onclick="setCategory('nuoc')">
+            <i class="fas fa-mug-hot"></i> Nước
+          </button>
+          <button class="chip-btn" data-category="do_an" onclick="setCategory('do_an')">
+            <i class="fas fa-utensils"></i> Đồ ăn
+          </button>
+        </div>
+
+        <!-- Stock Status Filters -->
+        <div class="extra-filters">
+          <select class="select-filter" onchange="handleStockFilter(this.value)">
+            <option value="all">Kho: Tất cả trạng thái</option>
+            <option value="in-stock">Còn hàng (> 15)</option>
+            <option value="low-stock">Sắp hết hàng (&le; 15)</option>
+            <option value="out-stock">Hết hàng (0)</option>
+          </select>
+
+          <button class="select-filter" onclick="resetFilters()">
+            <i class="fas fa-rotate"></i> Đặt lại
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Table Card -->
+    <div class="table-card">
+      <div class="table-toolbar">
+        <div style="font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 0.5rem;">
+          <span>Bảng dữ liệu hàng hóa</span>
+          <span id="tableTotalBadge" class="product-count-badge">0 mặt hàng</span>
+        </div>
+        <span style="font-size: 0.8125rem; color: var(--text-muted);">
+          *Giá bán tự động cập nhật theo hệ số sinh viên <strong>24.100 đ</strong>
+        </span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th style="width: 100px;">Mã SP</th>
+              <th>Sản phẩm</th>
+              <th>Danh mục</th>
+              <th>Giá bán KTX</th>
+              <th>Tồn kho</th>
+              <th>Trạng thái</th>
+              <th style="width: 110px; text-align: center;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody">
+            <!-- Render danh sách qua JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================================
+       MODAL: THÊM / CHỈNH SỬA SẢN PHẨM (CRUD)
+       ========================================================== -->
+  <div id="productFormModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="productModalTitle" class="modal-title">Thêm sản phẩm mới</h3>
+        <button class="btn-close-modal" onclick="closeModals()">&times;</button>
+      </div>
+      <form id="productForm" onsubmit="handleSaveProduct(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Tên sản phẩm *</label>
+            <input type="text" id="prodName" class="form-control" placeholder="Nhập tên sản phẩm..." required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Danh mục *</label>
+              <select id="prodCategory" class="form-control" required>
+                <option value="hoc_tap">Học tập</option>
+                <option value="nuoc">Nước uống</option>
+                <option value="do_an">Đồ ăn</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Đơn vị tính</label>
+              <input type="text" id="prodUnit" class="form-control" placeholder="Cây, Cuốn, Chai, Ly...">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Giá cơ sở (Hệ số)</label>
+              <input type="number" step="0.1" id="prodBasePrice" class="form-control" placeholder="1.5" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Số lượng tồn kho *</label>
+              <input type="number" id="prodStock" class="form-control" placeholder="50" min="0" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">URL Hình ảnh</label>
+            <input type="url" id="prodImage" class="form-control" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mô tả sản phẩm</label>
+            <textarea id="prodDescription" class="form-control" rows="3" placeholder="Mô tả chi tiết về sản phẩm..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" style="background: var(--bg); color: var(--text);" onclick="closeModals()">
+            Hủy bỏ
+          </button>
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-floppy-disk"></i> Lưu sản phẩm
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       DRAWER: GIỎ HÀNG (SLIDE FROM RIGHT)
+       ========================================================== -->
+  <div id="cartDrawerOverlay" class="cart-drawer-overlay" onclick="toggleCartDrawer(false)">
+    <div class="cart-drawer" onclick="event.stopPropagation()">
+      <div class="cart-header">
+        <h3 class="cart-title"><i class="fas fa-bag-shopping"></i> Giỏ hàng của bạn</h3>
+        <button class="btn-close-modal" style="color: #FFF;" onclick="toggleCartDrawer(false)">&times;</button>
+      </div>
+      <div class="cart-body" id="cartItemsList">
+        <!-- Danh sách món trong giỏ hàng -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Tổng tiền:</span>
+          <span id="cartTotalPrice" class="cart-total-price">0 đ</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; justify-content: center; padding: 0.875rem;" onclick="checkoutCart()">
+          <i class="fas fa-check-circle"></i> Tiến hành thanh toán
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       FOOTER & WATERMARK BẢO CHỨNG
+       ========================================================== -->
+  <footer class="site-footer">
+    <div class="watermark-banner">
+      <div class="container">
+        <span class="exam-watermark-text">
+          TH1 · 23689541 · PHAM KIEN CUONG · #STAMP
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
